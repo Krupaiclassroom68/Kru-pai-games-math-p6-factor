@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kru Pai Classroom – แยกตัวประกอบ (20 ข้อ)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5fbff; --ink:#0b2540; --muted:#5d7896; --line:#cfe1ff;
+    --pri:#4dafff; --pri2:#2e8de6; --ok:#18b77a; --bad:#ff5b7d;
+    --gold1:#fff7d1; --gold2:#ffd54d; --gold3:#ffa000;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Fredoka,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f7fbff,#eef6ff)}
+  .hidden{display:none!important}
+
+  /* common */
+  .btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:none;border-radius:16px;padding:14px 18px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(77,175,255,.25);font-size:18px}
+  .btn.ghost{background:#fff;color:var(--pri2);border:2px solid var(--pri)}
+  .btn.lg{font-size:20px;padding:16px 20px;border-radius:18px}
+  .card{width:min(820px,94vw);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 34px rgba(46,141,230,.14);padding:24px;margin:16px auto}
+
+  /* start */
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:64px;height:64px;border-radius:20px;background:conic-gradient(#ff8a00,#ffd54d,#ff8a00);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;box-shadow:0 8px 18px rgba(255,190,60,.35)}
+  .title{font-size:30px;font-weight:900}
+  .subtitle{color:#6a88a7;font-size:14px}
+  .rules{margin-top:8px;background:#fff2f4;border:2px solid #ff9aa7;color:#9c1a2f;padding:12px 14px;border-radius:16px;font-size:16px;font-weight:700}
+  .input{width:100%;padding:16px 16px;border:2px solid var(--line);border-radius:16px;font-size:20px;font-weight:800;margin-top:10px}
+
+  /* game */
+  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px}
+  .pill{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#f0f8ff;color:#3b5b7a;font-size:15px;font-weight:800}
+
+  .qwrap{padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 28px rgba(46,141,230,.14);text-align:center}
+  .q{font-size:clamp(28px,7.5vw,48px);font-weight:900}
+  .expr{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+  .fact{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chip{padding:10px 14px;border-radius:14px;background:#eaf5ff;border:2px solid #bfe3ff;color:#0e2c47;font-weight:900;font-size:26px}
+  .times{font-size:28px;font-weight:900;color:#2b4a6a}
+
+  .panel{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .prime{min-width:64px;padding:12px 0;text-align:center;border-radius:14px;background:#f8fbff;border:2px solid var(--line);font-size:22px;font-weight:900;color:#2d4e6d;cursor:pointer}
+  .prime:active{transform:scale(.98)}
+  .minor{font-size:14px;color:#5a7898}
+
+  .result{margin-top:10px;min-height:28px}
+  .ans{padding:10px 14px;border:3px dashed var(--line);border-radius:16px;background:#f8fbff;color:#2d4e6d;font-weight:900;font-size:26px}
+  .ans.good{border:3px solid var(--ok);background:#eafff6;color:#095e3f}
+  .ans.bad{border:3px solid var(--bad);background:#fff0f4;color:#8a1230}
+
+  .stars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;min-height:28px}
+  .star{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--gold1),var(--gold2) 60%,var(--gold3));box-shadow:0 3px 8px rgba(255,200,0,.45);animation:pop .35s ease forwards}
+  .bomb{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffb3b3,#ff5252 60%,#b71c1c);box-shadow:0 3px 8px rgba(255,80,80,.45);animation:pop .35s ease forwards}
+  @keyframes pop{0%{transform:scale(.1) rotate(-20deg);opacity:.2}100%{transform:scale(1) rotate(0);opacity:1}}
+
+  .cmds{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<section id="start" class="card">
+  <div class="brand">
+    <div class="logo">KP</div>
+    <div>
+      <div class="title">Kru Pai Classroom</div>
+      <div class="subtitle">เกมแยกตัวประกอบ (Prime Factorization)</div>
+    </div>
+  </div>
+  <div class="rules">กติกา: แยกตัวประกอบเป็นจำนวนเฉพาะและเรียงจากน้อยไปมาก — เช่น <b>20 = 2 × 2 × 5</b> • ทั้งหมด 20 ข้อ</div>
+  <label style="margin-top:10px">ชื่อนักเรียน</label>
+  <input id="player" class="input" type="text" placeholder="เช่น น้องพาย" />
+  <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:14px">
+    <button id="btnStart" class="btn lg">เริ่มเกม</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="card hidden">
+  <div class="topbar">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="pill">ชื่อ: <b id="who">นักเรียน</b></span>
+      <span class="pill">ข้อที่ <b id="idx">1</b>/<b id="total">20</b></span>
+      <span class="pill">⭐ <b id="score">0</b></span>
+    </div>
+    <button id="btnReset" class="btn ghost">เริ่มใหม่</button>
+  </div>
+
+  <div class="qwrap">
+    <div class="q">
+      <div class="expr">
+        <span id="targetN">—</span>
+        <span>=</span>
+        <span class="fact" id="factShow"><span class="minor">กดตัวประกอบด้านล่าง</span></span>
+      </div>
+    </div>
+
+    <div class="result" style="text-align:center">
+      <span id="status" class="ans">?</span>
+    </div>
+
+    <div class="panel" id="primePanel"></div>
+
+    <div class="cmds">
+      <button id="btnUndo" class="btn ghost">ลบตัวท้าย</button>
+      <button id="btnClear" class="btn ghost">ล้างทั้งหมด</button>
+      <button id="btnSubmit" class="btn">ส่งคำตอบ</button>
+    </div>
+
+    <div id="stars" class="stars"></div>
+  </div>
+</section>
+
+<!-- DONE -->
+<section id="done" class="card hidden" style="text-align:center">
+  <h2 style="margin:8px 0 0">สรุปผล 🎉</h2>
+  <p style="font-size:18px;color:#4f6b88"><b id="sumName">นักเรียน</b> ทำได้ <b id="sumScore">0</b>/<b id="sumTotal">20</b> ข้อ</p>
+  <div id="finalStars" class="stars" style="justify-content:center;margin-top:6px"></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:10px">
+    <button id="btnAgain" class="btn lg">เล่นอีกครั้ง</button>
+    <button id="btnHome" class="btn lg ghost">กลับหน้าแรก</button>
+  </div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+const state={
+  name:"นักเรียน",
+  total:20,
+  idx:0,
+  score:0,
+  numbers:[],
+  target:0,
+  factors:[]
+};
+
+/* ---------- สุ่มโจทย์ที่แยกง่าย (คูณด้วยเฉพาะ 2,3,5,7,11,13) ---------- */
+const PRIMES=[2,3,5,7,11,13,17,19]; // ปุ่มให้กด
+function randomComposite(){
+  // สร้างจากการคูณ prime 2–4 ตัว เพื่อไม่ยากเกิน
+  const bag=[2,2,2,3,3,5,5,7,11,13];
+  const k = Math.floor(Math.random()*3)+2; // 2..4 ปัจจัย
+  let n=1;
+  for(let i=0;i<k;i++){
+    const p = bag[Math.floor(Math.random()*bag.length)];
+    n*=p;
+  }
+  // กันผลลัพธ์ใหญ่เกินไป
+  if(n<12 || n>200) return randomComposite();
+  return n;
+}
+function buildSet(n){
+  const out=new Set();
+  while(out.size<n){
+    out.add(randomComposite());
+  }
+  return [...out];
+}
+
+/* ---------- แสดงผล ---------- */
+function renderFact(){
+  const box=$("#factShow"); box.innerHTML="";
+  if(state.factors.length===0){
+    const tip=document.createElement("span");
+    tip.className="minor"; tip.textContent="กดตัวประกอบด้านล่าง";
+    box.appendChild(tip); return;
+  }
+  // เรียงน้อย→มากตามโจทย์
+  const arr=[...state.factors].sort((a,b)=>a-b);
+  arr.forEach((v,i)=>{
+    const chip=document.createElement("span");
+    chip.className="chip"; chip.textContent=v;
+    box.appendChild(chip);
+    if(i<arr.length-1){
+      const x=document.createElement("span");
+      x.className="times"; x.textContent="×";
+      box.appendChild(x);
+    }
+  });
+}
+function setHUD(){
+  $("#who").textContent=state.name;
+  $("#idx").textContent=state.idx+1;
+  $("#total").textContent=state.total;
+  $("#score").textContent=state.score;
+  $("#targetN").textContent=state.target;
+  const st=$("#status"); st.textContent="?"; st.className="ans";
+}
+
+/* ---------- ตรวจคำตอบ ---------- */
+function isPrime(n){
+  if(n<2) return false;
+  for(let i=2;i*i<=n;i++) if(n%i===0) return false;
+  return true;
+}
+function submit(){
+  const st=$("#status");
+  if(state.factors.length===0){
+    st.textContent="ยังไม่ได้ใส่ตัวประกอบ"; st.className="ans bad"; return;
+  }
+  // ต้องทุกตัวเป็น prime
+  if(!state.factors.every(isPrime)){
+    st.textContent="ต้องเป็นจำนวนเฉพาะเท่านั้น"; st.className="ans bad"; return;
+  }
+  // ผลคูณ
+  const prod = state.factors.reduce((p,c)=>p*c,1);
+  if(prod===state.target){
+    st.textContent="ถูกต้อง!"; st.className="ans good";
+    addStar();
+    setTimeout(next, 450);
+  }else{
+    st.textContent="ยังไม่ใช่ ลองใหม่"; st.className="ans bad";
+    addBomb();
+  }
+}
+function addStar(){
+  state.score += 1; $("#score").textContent=state.score;
+  const s=document.createElement("span"); s.className="star"; $("#stars").appendChild(s);
+}
+function addBomb(){
+  const b=document.createElement("span"); b.className="bomb"; $("#stars").appendChild(b);
+}
+
+/* ---------- โจทย์ใหม่ / เริ่ม / จบ ---------- */
+function next(){
+  if(state.idx>=state.total-1){ finish(); return; }
+  state.idx += 1;
+  state.target = state.numbers[state.idx];
+  state.factors = [];
+  setHUD(); renderFact();
+}
+function start(){
+  state.name = ($("#player").value||"นักเรียน").trim();
+  state.idx=0; state.score=0; state.factors=[];
+  state.numbers = buildSet(state.total);
+  state.target = state.numbers[0];
+
+  $("#start").classList.add("hidden");
+  $("#done").classList.add("hidden");
+  $("#game").classList.remove("hidden");
+  $("#stars").innerHTML="";
+
+  setHUD(); renderFact();
+}
+function finish(){
+  $("#sumName").textContent=state.name;
+  $("#sumScore").textContent=state.score;
+  $("#sumTotal").textContent=state.total;
+  const fin=$("#finalStars"); fin.innerHTML="";
+  for(let i=0;i<state.score;i++){
+    const s=document.createElement("span"); s.className="star"; fin.appendChild(s);
+  }
+  $("#game").classList.add("hidden");
+  $("#done").classList.remove("hidden");
+}
+
+/* ---------- ปุ่มตัวประกอบ (เฉพาะจำนวนเฉพาะ) ---------- */
+function buildPrimePanel(){
+  const panel=$("#primePanel"); panel.innerHTML="";
+  const list=[2,3,5,7,11,13,17,19];
+  list.forEach(v=>{
+    const b=document.createElement("button");
+    b.className="prime"; b.textContent=v;
+    b.onclick=()=>{ state.factors.push(v); renderFact(); };
+    panel.appendChild(b);
+  });
+  // แถบช่วย
+  const tip=document.createElement("div");
+  tip.style.flexBasis="100%"; tip.style.textAlign="center";
+  tip.className="minor";
+  tip.textContent="กดตัวเลขเพื่อเพิ่มปัจจัย (ระบบจะเรียงจากน้อยไปมากให้เอง)";
+  panel.appendChild(tip);
+}
+
+/* ---------- ปุ่มควบคุม ---------- */
+$("#btnStart").onclick=start;
+$("#btnReset").onclick=start;
+$("#btnAgain").onclick=start;
+$("#btnHome").onclick=()=>{ $("#done").classList.add("hidden"); $("#start").classList.remove("hidden"); };
+
+$("#btnUndo").onclick=()=>{ state.factors.pop(); renderFact(); };
+$("#btnClear").onclick=()=>{ state.factors=[]; renderFact(); };
+$("#btnSubmit").onclick=submit;
+
+/* ---------- เริ่มต้น ---------- */
+buildPrimePanel();
+</script>
+</body>
+</html>
